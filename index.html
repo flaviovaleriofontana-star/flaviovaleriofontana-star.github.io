@@ -7,81 +7,38 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #eef1f6; color: #1f2937; line-height: 1.6; }
-        
-        /* Intestazione */
         header { background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%); color: white; padding: 28px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-        header h1 { font-size: 32px; letter-spacing: -0.5px; margin-bottom: 6px; cursor: pointer; }
+        header h1 { font-size: 32px; margin-bottom: 6px; }
         header p { font-size: 15px; color: #cbd5e1; max-width: 650px; margin: 0 auto; }
-
-        /* Banner Pubblicitario Adsterra */
         .ad-banner-top { max-width: 1140px; margin: 18px auto 0; text-align: center; overflow-x: auto; padding: 4px; }
-
-        /* Contenitore Principale */
         .container { max-width: 1140px; margin: 24px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 310px; gap: 24px; }
         @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
-
-        /* VISTA 1: GRIGLIA STANZE (HOME) */
         .section-title { font-size: 20px; font-weight: 700; color: #1e3a8a; margin-bottom: 16px; }
         .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-        .room-card { background: white; border: 2px solid #e2e8f0; border-radius: 14px; padding: 20px; cursor: pointer; transition: all 0.2s ease; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); text-decoration: none; color: inherit; }
+        .room-card { background: white; border: 2px solid #e2e8f0; border-radius: 14px; padding: 20px; transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); text-decoration: none; color: inherit; }
         .room-card:hover { border-color: #1e3a8a; background: #eff6ff; transform: translateY(-3px); box-shadow: 0 8px 16px rgba(30,58,138,0.12); }
         .room-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
         .room-icon { font-size: 28px; }
         .room-name { font-weight: 700; font-size: 17px; color: #0f172a; }
         .room-short { font-size: 13px; color: #64748b; line-height: 1.5; margin-bottom: 12px; }
         .room-enter { font-size: 13px; font-weight: 700; color: #1e3a8a; }
-
-        /* VISTA 2: PAGINA INTERNA DELLA STANZA */
-        #vista-stanza { display: none; }
-        .back-btn { display: inline-flex; align-items: center; gap: 6px; background: white; border: 2px solid #1e3a8a; color: #1e3a8a; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 18px; transition: 0.2s; text-decoration: none; }
-        .back-btn:hover { background: #1e3a8a; color: white; }
-
-        .forum-box { background: white; padding: 24px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
-        .room-page-title { font-size: 24px; color: #1e3a8a; margin-bottom: 6px; }
-        .room-page-desc { font-size: 14px; color: #64748b; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid #f1f5f9; }
-
-        .topics-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: 700; margin-bottom: 10px; }
-        .thread-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; }
-        .thread-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
-        .thread-item h4 { font-size: 16px; color: #0f172a; margin-bottom: 4px; }
-        .thread-item p { font-size: 14px; color: #475569; }
-
-        /* Modulo Scrittura Messaggi */
-        .write-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-top: 24px; }
-        .write-box h3 { font-size: 16px; color: #1e3a8a; margin-bottom: 12px; }
-        .form-group { margin-bottom: 12px; }
-        .form-input, .form-textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 14px; background: white; }
-        .form-input:focus, .form-textarea:focus { outline: none; border-color: #1e3a8a; }
-        .form-textarea { min-height: 90px; resize: vertical; }
-        .submit-btn { background: #1e3a8a; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
-        .submit-btn:hover { background: #172554; }
-
-        .user-posts-list { margin-top: 20px; }
-        .user-post { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; }
-        .user-post-header { font-size: 12px; color: #1e40af; font-weight: 700; margin-bottom: 4px; }
-
-        /* Colonna Laterale */
         .sidebar { display: flex; flex-direction: column; gap: 20px; }
         .widget { background: white; padding: 20px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
         .widget h3 { font-size: 16px; margin-bottom: 12px; color: #1e3a8a; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
-        .affiliate-btn { display: block; background: #f59e0b; color: #111827; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 12px; transition: 0.2s; }
-        .affiliate-btn:hover { background: #d97706; }
+        .affiliate-btn { display: block; background: #f59e0b; color: #111827; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 12px; }
         .rules-list { list-style: none; font-size: 14px; color: #475569; }
         .rules-list li { margin-bottom: 8px; padding-left: 20px; position: relative; }
         .rules-list li::before { content: "✓"; color: #16a34a; font-weight: bold; position: absolute; left: 0; }
-
         footer { text-align: center; padding: 24px; margin-top: 40px; font-size: 13px; color: #64748b; background: white; border-top: 1px solid #e2e8f0; }
-        footer a { color: #1e3a8a; text-decoration: none; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1 onclick="tornaAllaHome()">🏛️ La Piazza Community</h1>
+        <h1>🏛️ La Piazza Community</h1>
         <p>Il punto d'incontro italiano diviso per passioni: clicca su una stanza per entrare nella pagina dedicata.</p>
     </header>
 
-    <!-- BANNER PUBBLICITARIO REALE ADSTERRA (728x90) -->
     <div class="ad-banner-top">
         <script>
           atOptions = {
@@ -97,51 +54,95 @@
 
     <div class="container">
         <main>
-            <!-- PAGINA 1: SOLO I RETTANGOLI DELLE STANZE -->
-            <div id="vista-home">
-                <div class="section-title">📂 Scegli una Stanza in cui entrare</div>
-                <div class="rooms-grid">
-                    <a href="#calcio" class="room-card" onclick="apriStanza('calcio'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">⚽</span><span class="room-name">Calcio & Sport</span></div>
-                            <p class="room-short">Serie A, Champions, Nazionale, tennis e altri sport.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </a>
+            <div class="section-title">📂 Scegli una Stanza in cui entrare</div>
+            <div class="rooms-grid">
+                <a href="calcio.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">⚽</span><span class="room-name">Calcio & Sport</span></div>
+                        <p class="room-short">Serie A, Champions, Nazionale, tennis e altri sport.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
 
-                    <a href="#motori" class="room-card" onclick="apriStanza('motori'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">🏎️</span><span class="room-name">Motori & F1</span></div>
-                            <p class="room-short">Formula 1, MotoGP, auto nuove, consigli e manutenzione.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </a>
+                <a href="motori.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">🏎️</span><span class="room-name">Motori & F1</span></div>
+                        <p class="room-short">Formula 1, MotoGP, auto nuove, consigli e manutenzione.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
 
-                    <a href="#gaming" class="room-card" onclick="apriStanza('gaming'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">🎮</span><span class="room-name">Gaming & Console</span></div>
-                            <p class="room-short">PlayStation, Xbox, PC Gaming, Nintendo e uscite del mese.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </a>
+                <a href="gaming.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">🎮</span><span class="room-name">Gaming & Console</span></div>
+                        <p class="room-short">PlayStation, Xbox, PC Gaming, Nintendo e uscite del mese.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
 
-                    <a href="#tech" class="room-card" onclick="apriStanza('tech'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">📱</span><span class="room-name">Tech & Smartphone</span></div>
-                            <p class="room-short">Telefoni, computer, intelligenza artificiale e offerte tech.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </a>
+                <a href="tech.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">📱</span><span class="room-name">Tech & Smartphone</span></div>
+                        <p class="room-short">Telefoni, computer, intelligenza artificiale e offerte tech.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
 
-                    <a href="#cinema" class="room-card" onclick="apriStanza('cinema'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">🎬</span><span class="room-name">Film & Serie TV</span></div>
-                            <p class="room-short">Netflix, Prime Video, cinema, anime e recensioni.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </a>
+                <a href="cinema.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">🎬</span><span class="room-name">Film & Serie TV</span></div>
+                        <p class="room-short">Netflix, Prime Video, cinema, anime e recensioni.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
 
-                    <a href="#musica" class="room-card" onclick="apriStanza('musica'); return false;">
-                        <div>
-                            <div class="room-card-header"><span class="room-icon">🎧</span><span class="room-name">Musica & Eventi</span></div>
-                            <p class="room-short">Nuovi album, concerti, festival e artisti preferiti.</p>
+                <a href="musica.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">🎧</span><span class="room-name">Musica & Eventi</span></div>
+                        <p class="room-short">Nuovi album, concerti, festival e artisti preferiti.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
+
+                <a href="viaggi.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">✈️</span><span class="room-name">Viaggi & Cucina</span></div>
+                        <p class="room-short">Mete consigliate, ricette, ristoranti e consigli pratici.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
+
+                <a href="bar.html" class="room-card">
+                    <div>
+                        <div class="room-card-header"><span class="room-icon">☕</span><span class="room-name">Bar / Chiacchiere</span></div>
+                        <p class="room-short">Presentazioni, off-topic e chiacchiere in libertà.</p>
+                    </div>
+                    <span class="room-enter">Entra nella stanza →</span>
+                </a>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3>🔥 Consigliati per te</h3>
+                <p style="font-size: 14px; color: #475569;">Scopri le migliori offerte del giorno selezionate per la community.</p>
+                <a href="https://amazon.it" class="affiliate-btn" target="_blank" rel="nofollow sponsored">Vedi Offerte su Amazon</a>
+            </div>
+
+            <div class="widget">
+                <h3>📌 Regolamento Forum</h3>
+                <ul class="rules-list">
+                    <li>Rispetta le opinioni degli altri utenti.</li>
+                    <li>Scrivi nella stanza pertinente al tema.</li>
+                    <li>Vietato spam o link non autorizzati.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 La Piazza Community • <a href="#" onclick="alert('Informativa Privacy: Questo sito utilizza cookie pubblicitari e link di affiliazione.'); return false;">Privacy & Cookie Policy</a></p>
+    </footer>
+
+</body>
+</html>

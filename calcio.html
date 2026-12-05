@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Stanza Calcio & Sport - La Piazza Community</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #eef1f6; color: #1f2937; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%); color: white; padding: 24px 20px; text-align: center; }
+        header h1 a { color: white; text-decoration: none; font-size: 28px; }
+        .ad-banner-top { max-width: 1140px; margin: 18px auto 0; text-align: center; overflow-x: auto; padding: 4px; }
+        .container { max-width: 1140px; margin: 24px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 310px; gap: 24px; }
+        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+        .back-btn { display: inline-block; background: white; border: 2px solid #1e3a8a; color: #1e3a8a; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; margin-bottom: 18px; text-decoration: none; }
+        .back-btn:hover { background: #1e3a8a; color: white; }
+        .forum-box { background: white; padding: 24px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .room-page-title { font-size: 26px; color: #1e3a8a; margin-bottom: 6px; }
+        .room-page-desc { font-size: 14px; color: #64748b; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid #f1f5f9; }
+        .topics-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; font-weight: 700; margin-bottom: 10px; }
+        .thread-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 16px; border-radius: 10px; margin-bottom: 12px; }
+        .thread-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-bottom: 6px; }
+        .thread-item h4 { font-size: 16px; color: #0f172a; margin-bottom: 4px; }
+        .thread-item p { font-size: 14px; color: #475569; }
+        .disqus-box { margin-top: 24px; padding-top: 20px; border-top: 2px solid #f1f5f9; }
+        .sidebar { display: flex; flex-direction: column; gap: 20px; }
+        .widget { background: white; padding: 20px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+        .widget h3 { font-size: 16px; margin-bottom: 12px; color: #1e3a8a; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+        .affiliate-btn { display: block; background: #f59e0b; color: #111827; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 700; margin-top: 12px; }
+        footer { text-align: center; padding: 24px; margin-top: 40px; font-size: 13px; color: #64748b; background: white; border-top: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><a href="index.html">🏛️ La Piazza Community</a></h1>
+    </header>
+
+    <div class="ad-banner-top">
+        <script>
+          atOptions = {
+            'key' : 'e0a625420fa0e28c5dd91a1062e10525',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org"></script>
+    </div>
+
+    <div class="container">
+        <main>
+            <a href="index.html" class="back-btn">← Torna a tutte le stanze</a>
+
+            <div class="forum-box">
+                <h2 class="room-page-title">⚽ Stanza Calcio & Sport</h2>
+                <p class="room-page-desc">Benvenuto nella pagina dedicata a tutti gli sportivi: commenta le partite, il calciomercato e i grandi eventi.</p>
+
+                <div class="topics-label">📌 Spunti di discussione</div>
+                <div class="thread-item">
+                    <span class="thread-tag">In Evidenza</span>
+                    <h4>Chi vincerà il campionato quest'anno?</h4>
+                    <p>Scrivi qui sotto la tua favorita per lo Scudetto e la sorpresa della stagione.</p>
+                </div>
+                <div class="thread-item">
+                    <span class="thread-tag">Discussione</span>
+                    <h4>Top & Flop dell'ultima giornata</h4>
+                    <p>Quale giocatore ti ha stupito di più nell'ultimo turno di partite?</p>
+                </div>
+
+                <div class="disqus-box">
+                    <div class="topics-label">💬 Commenti degli utenti nella stanza</div>
+                    <div id="disqus_thread"></div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3>🔥 Consigliati nello Sport</h3>
+                <p style="font-size: 14px; color: #475569;">Scopri le migliori offerte su maglie ufficiali, palloni e attrezzatura sportiva.</p>
+                <a href="https://amazon.it" class="affiliate-btn" target="_blank" rel="nofollow sponsored">Offerte Sport su Amazon</a>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 La Piazza Community • <a href="index.html">Torna alla Home</a></p>
+    </footer>
+
+</body>
+</html>
