@@ -3,19 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Il mio primo sito</title>
+    <title>La Piazza - Forum & Community</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
-        h1 { color: #2c3e50; }
-        .box-monetizzazione { background: #f4f4f4; padding: 15px; border-radius: 8px; margin-top: 20px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; color: #1c1e21; line-height: 1.6; }
+        
+        header { background: #1a237e; color: white; padding: 20px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header h1 { font-size: 28px; margin-bottom: 5px; }
+        header p { font-size: 14px; opacity: 0.9; }
+
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+
+        .ad-banner-top { max-width: 1100px; margin: 15px auto 0; padding: 12px; background: #fff3cd; border: 1px dashed #ffc107; text-align: center; border-radius: 8px; font-size: 14px; color: #856404; }
+
+        .rooms-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .room-btn { background: white; border: 2px solid #1a237e; color: #1a237e; padding: 10px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .room-btn:hover, .room-btn.active { background: #1a237e; color: white; }
+
+        .forum-box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .room-header { border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; margin-bottom: 15px; }
+        .thread-card { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #1a237e; }
+        .thread-meta { font-size: 12px; color: #65676b; margin-bottom: 5px; }
+
+        .sidebar { display: flex; flex-direction: column; gap: 20px; }
+        .widget { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .widget h3 { font-size: 16px; margin-bottom: 10px; color: #1a237e; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .affiliate-btn { display: block; background: #ff9900; color: #111; text-align: center; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+        .affiliate-btn:hover { background: #e68a00; }
+
+        footer { text-align: center; padding: 20px; margin-top: 40px; font-size: 13px; color: #65676b; background: white; border-top: 1px solid #ddd; }
     </style>
 </head>
 <body>
-    <h1>Benvenuto nel mio sito web</h1>
-    <p>Questo è il mio primo contenuto online.</p>
 
-    <div class="box-monetizzazione">
-        <p><strong>Spazio per affiliazione o annunci:</strong> Qui inseriremo i link o i banner.</p>
+    <header>
+        <h1>🏛️ La Piazza Community</h1>
+        <p>Scegli la tua stanza, confrontati con altri appassionati e condividi le tue idee</p>
+    </header>
+
+    <div class="ad-banner-top">
+        📢 <strong>Spazio Pubblicitario:</strong> Qui inseriremo i banner pubblicitari una volta avviato il traffico.
     </div>
+
+    <div class="container">
+        <main>
+            <div class="rooms-nav">
+                <button class="room-btn active" onclick="cambiaStanza('sport', this)">⚽ Sport & Calcio</button>
+                <button class="room-btn" onclick="cambiaStanza('gaming', this)">🎮 Gaming & Tech</button>
+                <button class="room-btn" onclick="cambiaStanza('cinema', this)">🎬 Film & Serie TV</button>
+                <button class="room-btn" onclick="cambiaStanza('bar', this)">☕ Bar / Chiacchiere</button>
+            </div>
+
+            <div class="forum-box">
+                <div class="room-header">
+                    <h2 id="titolo-stanza">⚽ Stanza Sport & Calcio</h2>
+                    <p id="desc-stanza">Parliamo di Serie A, Champions League, motori, tennis e sport in generale.</p>
+                </div>
+
+                <div id="lista-messaggi">
+                    <div class="thread-card">
+                        <div class="thread-meta">Pubblicato da <strong>Admin</strong> • Discussione Ufficiale</div>
+                        <h4>Benvenuti nella stanza Sport!</h4>
+                        <p>Chi vincerà il campionato quest'anno? Scrivete qui sotto i vostri pronostici e commenti sulle partite della settimana!</p>
+                    </div>
+                </div>
+
+                <div id="disqus_thread"></div>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h3>🔥 Consigliato nella Stanza</h3>
+                <p id="testo-affiliazione">Scopri le migliori offerte su maglie ufficiali, palloni e attrezzatura sportiva.</p>
+                <a href="https://amazon.it" id="link-affiliazione" class="affiliate-btn" target="_blank" rel="nofollow sponsored">Offerte Sport su Amazon</a>
+            </div>
+
+            <div class="widget">
+                <h3>📌 Regolamento Forum</h3>
+                <ul style="padding-left: 18px; font-size: 14px;">
+                    <li>Rispetta tutti gli utenti.</li>
+                    <li>Scrivi nella stanza giusta.</li>
+                    <li>Niente spam o link non autorizzati.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <p>© 2026 La Piazza Community • <a href="#privacy" onclick="alert('Informativa Privacy: Questo sito utilizza Disqus per i commenti e link di affiliazione Amazon.')">Privacy & Cookie Policy</a></p>
+    </footer>
+
+    <script>
+        const DISQUS_SHORTNAME = "INSERISCI_QUI_IL_TUO_SHORTNAME_DISQUS";
+
+        const datiStanze = {
+            sport: {
+                titolo: "⚽ Stanza Sport & Calcio",
+                desc: "Parliamo di Serie A, Champions League, motori, tennis e sport in generale.",
+                postTitolo: "Benvenuti nella stanza Sport!",
+                postTesto: "Chi vincerà il campionato quest'anno? Scrivete qui sotto i vostri pronostici!",
+                affTesto: "Scopri le migliori offerte su maglie ufficiali, palloni e attrezzatura sportiva.",
+                affBtn: "Offerte Sport su Amazon",
+                affUrl: "https://amazon.it"
+            },
+            gaming: {
+                titolo: "🎮 Stanza Gaming & Tech",
+                desc: "Console, PC gaming, smartphone, novità tecnologiche e consigli per gli acquisti.",
+                postTitolo: "Qual è il miglior gioco del momento?",
+                postTesto: "Condividete i vostri giochi preferiti o chiedete consigli sulle configurazioni PC.",
+                affTesto: "Cuffie da gaming, mouse, tastiere e accessori tech in sconto oggi.",
+                affBtn: "Offerte Tech su Amazon",
+                affUrl: "https://amazon.it"
+            },
+            cinema: {
+                titolo: "🎬 Stanza Film & Serie TV",
+                desc: "Recensioni, teorie sui finali di stagione, anime e uscite al cinema.",
+                postTitolo: "Quale serie TV state guardando?",
+                postTesto: "Consigliate una serie imperdibile agli altri utenti della stanza!",
+                affTesto: "Scopri i migliori film, cofanetti serie TV e dispositivi Fire TV.",
+                affBtn: "Offerte Cinema su Amazon",
+                affUrl: "https://amazon.it"
+            },
+            bar: {
+                titolo: "☕ Bar / Chiacchiere Libere",
+                desc: "Uno spazio rilassato per presentarsi, fare amicizia e parlare di qualsiasi argomento.",
+                postTitolo: "Presentati alla community!",
+                postTesto: "Raccontaci chi sei, da dove scrivi e quali sono le tue passioni.",
+                affTesto: "Macchine da caffè, libri bestseller e idee regalo selezionate per te.",
+                affBtn: "Scopri le Offerte",
+                affUrl: "https://amazon.it"
+            }
+        };
+
+        var disqus_config = function () {
+            this.page.url = "https://github.io";
+            this.page.identifier = "stanza-sport";
+        };
+        (function() {
+            var d = document, s = d.createElement('script');
+            s.src = 'https://' + DISQUS_SHORTNAME + 'about:sanitized';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+        })();
+
+        function cambiaStanza(chiave, bottone) {
+            document.querySelectorAll('.room-btn').forEach(b => b.classList.remove('active'));
+            bottone.classList.add('active');
+
+            const dati = datiStanze[chiave];
+            document.getElementById('titolo-stanza').innerText = dati.titolo;
+            document.getElementById('desc-stanza').innerText = dati.desc;
+            document.getElementById('lista-messaggi').innerHTML = `
+                <div class="thread-card">
+                    <div class="thread-meta">Pubblicato da <strong>Admin</strong> • Discussione Ufficiale</div>
+                    <h4>${dati.postTitolo}</h4>
+                    <p>${dati.postTesto}</p>
+                </div>
+            `;
+            document.getElementById('testo-affiliazione').innerText = dati.affTesto;
+            document.getElementById('link-affiliazione').innerText = dati.affBtn;
+            document.getElementById('link-affiliazione').href = dati.affUrl;
+
+            if (typeof DISQUS !== "undefined") {
+                DISQUS.reset({
+                    reload: true,
+                    config: function () {
+                        this.page.identifier = "stanza-" + chiave;
+                        this.page.url = "https://github.io" + chiave;
+                    }
+                });
+            }
+        }
+    </script>
 </body>
 </html>
