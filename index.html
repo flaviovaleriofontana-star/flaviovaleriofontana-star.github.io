@@ -15,7 +15,8 @@
         .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
         @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
 
-        .ad-banner-top { max-width: 1100px; margin: 15px auto 0; padding: 12px; background: #fff3cd; border: 1px dashed #ffc107; text-align: center; border-radius: 8px; font-size: 14px; color: #856404; }
+        /* Contenitore Banner Pubblicitario Adsterra */
+        .ad-banner-top { max-width: 1100px; margin: 15px auto 0; text-align: center; overflow-x: auto; }
 
         .rooms-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
         .room-btn { background: white; border: 2px solid #1a237e; color: #1a237e; padding: 10px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: 0.2s; }
@@ -42,8 +43,18 @@
         <p>Scegli la tua stanza, confrontati con altri appassionati e condividi le tue idee</p>
     </header>
 
+    <!-- BANNER PUBBLICITARIO REALE ADSTERRA (728x90) -->
     <div class="ad-banner-top">
-        📢 <strong>Spazio Pubblicitario:</strong> Qui inseriremo i banner pubblicitari una volta avviato il traffico.
+        <script>
+          atOptions = {
+            'key' : 'e0a625420fa0e28c5dd91a1062e10525',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/e0a625420fa0e28c5dd91a1062e10525"></script>
     </div>
 
     <div class="container">
@@ -92,7 +103,7 @@
     </div>
 
     <footer>
-        <p>© 2026 La Piazza Community • <a href="#privacy" onclick="alert('Informativa Privacy: Questo sito utilizza Disqus per i commenti e link di affiliazione Amazon.')">Privacy & Cookie Policy</a></p>
+        <p>© 2026 La Piazza Community • <a href="#privacy" onclick="alert('Informativa Privacy: Questo sito utilizza cookie pubblicitari (Adsterra), Disqus per i commenti e link di affiliazione.')">Privacy & Cookie Policy</a></p>
     </footer>
 
     <script>
