@@ -23,7 +23,7 @@
         /* VISTA 1: GRIGLIA STANZE (HOME) */
         .section-title { font-size: 20px; font-weight: 700; color: #1e3a8a; margin-bottom: 16px; }
         .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
-        .room-card { background: white; border: 2px solid #e2e8f0; border-radius: 14px; padding: 20px; cursor: pointer; transition: all 0.2s ease; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+        .room-card { background: white; border: 2px solid #e2e8f0; border-radius: 14px; padding: 20px; cursor: pointer; transition: all 0.2s ease; text-align: left; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); text-decoration: none; color: inherit; }
         .room-card:hover { border-color: #1e3a8a; background: #eff6ff; transform: translateY(-3px); box-shadow: 0 8px 16px rgba(30,58,138,0.12); }
         .room-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
         .room-icon { font-size: 28px; }
@@ -33,7 +33,7 @@
 
         /* VISTA 2: PAGINA INTERNA DELLA STANZA */
         #vista-stanza { display: none; }
-        .back-btn { display: inline-flex; align-items: center; gap: 6px; background: white; border: 2px solid #1e3a8a; color: #1e3a8a; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 18px; transition: 0.2s; }
+        .back-btn { display: inline-flex; align-items: center; gap: 6px; background: white; border: 2px solid #1e3a8a; color: #1e3a8a; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 18px; transition: 0.2s; text-decoration: none; }
         .back-btn:hover { background: #1e3a8a; color: white; }
 
         .forum-box { background: white; padding: 24px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
@@ -101,52 +101,47 @@
             <div id="vista-home">
                 <div class="section-title">📂 Scegli una Stanza in cui entrare</div>
                 <div class="rooms-grid">
-                    <div class="room-card" onclick="apriStanza('calcio')">
+                    <a href="#calcio" class="room-card" onclick="apriStanza('calcio'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">⚽</span><span class="room-name">Calcio & Sport</span></div>
                             <p class="room-short">Serie A, Champions, Nazionale, tennis e altri sport.</p>
                         </div>
                         <span class="room-enter">Entra nella stanza →</span>
-                    </div>
+                    </a>
 
-                    <div class="room-card" onclick="apriStanza('motori')">
+                    <a href="#motori" class="room-card" onclick="apriStanza('motori'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">🏎️</span><span class="room-name">Motori & F1</span></div>
                             <p class="room-short">Formula 1, MotoGP, auto nuove, consigli e manutenzione.</p>
                         </div>
                         <span class="room-enter">Entra nella stanza →</span>
-                    </div>
+                    </a>
 
-                    <div class="room-card" onclick="apriStanza('gaming')">
+                    <a href="#gaming" class="room-card" onclick="apriStanza('gaming'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">🎮</span><span class="room-name">Gaming & Console</span></div>
                             <p class="room-short">PlayStation, Xbox, PC Gaming, Nintendo e uscite del mese.</p>
                         </div>
                         <span class="room-enter">Entra nella stanza →</span>
-                    </div>
+                    </a>
 
-                    <div class="room-card" onclick="apriStanza('tech')">
+                    <a href="#tech" class="room-card" onclick="apriStanza('tech'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">📱</span><span class="room-name">Tech & Smartphone</span></div>
                             <p class="room-short">Telefoni, computer, intelligenza artificiale e offerte tech.</p>
                         </div>
                         <span class="room-enter">Entra nella stanza →</span>
-                    </div>
+                    </a>
 
-                    <div class="room-card" onclick="apriStanza('cinema')">
+                    <a href="#cinema" class="room-card" onclick="apriStanza('cinema'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">🎬</span><span class="room-name">Film & Serie TV</span></div>
                             <p class="room-short">Netflix, Prime Video, cinema, anime e recensioni.</p>
                         </div>
                         <span class="room-enter">Entra nella stanza →</span>
-                    </div>
+                    </a>
 
-                    <div class="room-card" onclick="apriStanza('musica')">
+                    <a href="#musica" class="room-card" onclick="apriStanza('musica'); return false;">
                         <div>
                             <div class="room-card-header"><span class="room-icon">🎧</span><span class="room-name">Musica & Eventi</span></div>
                             <p class="room-short">Nuovi album, concerti, festival e artisti preferiti.</p>
-                        </div>
-                        <span class="room-enter">Entra nella stanza →</span>
-                    </div>
-
-                    <div class="room-card" onclick="apriStanza('viaggi')">
